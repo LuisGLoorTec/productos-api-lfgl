@@ -19,13 +19,12 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 400,
                 "BAD_REQUEST",
-                mensaje, // Aquí irá "nombre obligatorio"
+                mensaje,
                 request.getRequestURI()
         );
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
-    // También agrega este para el error 404 que pide la tarea
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(ResourceNotFoundException ex, HttpServletRequest request) {
         ErrorResponse error = new ErrorResponse(404, "NOT_FOUND", ex.getMessage(), request.getRequestURI());
